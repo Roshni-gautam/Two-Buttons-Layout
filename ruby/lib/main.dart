@@ -7,65 +7,35 @@ void main() {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: ProductScreen(),
-    );
+    return MaterialApp(debugShowCheckedModeBanner: false, home: ButtonScreen());
   }
 }
 
-class ProductScreen extends StatelessWidget {
+class ButtonScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[200],
       body: Center(
         child: Container(
-          width: 250,
-          padding: EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: Border.all(color: Colors.black12),
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          padding: EdgeInsets.all(20),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center, // center buttons
             children: [
-              // Product Image
-              Image.asset(
-                'assets/images/earbuds.jpg', // your image
-                height: 120,
-                fit: BoxFit.cover,
+              // Login Button
+              ElevatedButton(
+                onPressed: () {
+                  print("Login button clicked");
+                },
+                child: Text("Login"),
               ),
 
-              SizedBox(height: 10),
-
-              // Product Name
-              Text(
-                "Wireless Earbuds",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-
-              SizedBox(height: 5),
-
-              // Price
-              Text("\$50", style: TextStyle(fontSize: 16, color: Colors.green)),
-
-              SizedBox(height: 15),
-
-              // Buy Now Button
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    print("Buy Now clicked");
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
-                    foregroundColor: Colors.white,
-                  ),
-                  child: Text("Buy Now"),
-                ),
+              SizedBox(width: 20), // space between buttons
+              // Register Button
+              ElevatedButton(
+                onPressed: () {
+                  print("Register button clicked");
+                },
+                child: Text("Register"),
               ),
             ],
           ),
